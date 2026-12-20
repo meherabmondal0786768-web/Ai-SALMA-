@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#000000">
+<title>AI SALMA</title>
+<link rel="stylesheet" href="style.css">
+<style>html{background:#000}html[data-theme=light]{background:#f6f6fb}</style>
+<script>
+window.__fail = function (m) {
+  var d = document.getElementById('boot');
+  if (!d) { d = document.createElement('div'); d.id = 'boot'; (document.body || document.documentElement).appendChild(d); }
+  d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000;color:#fff;padding:24px;font:16px/1.6 sans-serif;overflow:auto;white-space:pre-wrap';
+  d.textContent = m;
+};
+window.addEventListener('error', function (e) { if (!window.__salmaReady) window.__fail('⚠️ অ্যাপ চালু হতে পারেনি।\n\nত্রুটি: ' + e.message + (e.filename ? '\n' + e.filename.split('/').pop() + ':' + e.lineno : '') + '\n\nএই লেখাটির স্ক্রিনশট পাঠান।'); });
+setTimeout(function () { if (!window.__salmaReady) window.__fail('⚠️ অ্যাপ লোড হয়নি।\n\nindex.html, style.css ও script.js — তিনটি ফাইলই একই ফোল্ডারে (GitHub রিপোর একদম উপরে) আছে কিনা দেখুন, তারপর পেজ রিফ্রেশ করুন (Ctrl+Shift+R)।\n\nঅথবা একক ফাইল AI-SALMA.html ব্যবহার করুন।'); }, 5000);
+</script>
+</head>
+<body>
+<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#000;color:#aaa;display:grid;place-items:center;font:16px sans-serif">AI SALMA লোড হচ্ছে…</div>
+<section id="auth" class="screen" hidden>
+  <form id="authForm" class="glass card">
+    <div class="orb small"></div>
+    <h1>AI SALMA</h1>
+    <p class="muted">আপনার ব্যক্তিগত AI সহকারী</p>
+    <input name="email" type="email" placeholder="ইমেইল / Email" autocomplete="email" required>
+    <input name="password" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)" autocomplete="current-password" minlength="8" required>
+    <button class="primary" name="mode" value="login">সাইন ইন</button>
+    <button class="ghost" name="mode" value="register">নতুন অ্যাকাউন্ট খুলুন</button>
+  </form>
+</section>
+
+<main id="app" hidden>
+  <header class="glass">
+    <button id="menuBtn" class="icon" aria-label="Menu"></button>
+    <div class="brand">AI <b>SALMA</b><select id="modelSel" aria-label="Model"></select></div>
+    <span id="privacy" hidden><i></i><span></span></span>
+    <button id="newBtn" class="icon" aria-label="New chat"></button>
+  </header>
+
+  <div id="log" aria-live="polite"></div>
+
+  <footer>
+    <div id="chips"></div>
+    <div class="composer glass">
+      <button id="plusBtn" class="icon" aria-label="Upload"></button>
+      <textarea id="input" rows="1" data-ph="placeholder"></textarea>
+      <button id="liveBtn" class="icon" aria-label="Live camera or screen"></button>
+      <button id="micBtn" class="icon" aria-label="Voice typing"></button>
+      <button id="sendBtn" class="icon send" aria-label="Send" hidden></button>
+    </div>
+    <input id="fileInput" type="file" multiple accept="image/png,image/jpeg,image/webp,image/heic,application/pdf,text/plain,audio/*" hidden>
+  </footer>
+</main>
+
+<div id="scrim" hidden></div>
+<nav id="drawer" class="glass" aria-label="Main menu">
+  <div class="brand big">AI <b>SALMA</b></div>
+  <button class="primary" data-act="new">＋ <span data-t="newChat"></span></button>
+  <div id="menu"></div>
+  <h4 data-t="history"></h4>
+  <div id="chatList"></div>
+</nav>
+
+<section id="panel" hidden>
+  <header class="glass"><button id="panelBack" class="icon" aria-label="Back"></button><h2 id="panelTitle"></h2></header>
+  <div id="panelBody"></div>
+</section>
+
+<section id="live" hidden>
+  <button id="liveDown" aria-label="ছোট করুন"></button>
+  <div id="livePrivacy"><i></i><span></span></div>
+  <video id="preview" autoplay playsinline muted hidden></video>
+  <div class="stage"><div class="orb" id="orb"><span></span><span></span><span></span></div></div>
+  <p id="liveStatus"></p>
+  <p id="caption"></p>
+  <div class="controls glass">
+    <button id="liveMic" aria-label="Microphone on or off"></button>
+    <button id="liveCam" aria-label="Camera"></button>
+    <button id="liveFlip" aria-label="Switch camera"></button>
+    <button id="liveScreen" aria-label="Share screen"></button>
+    <button id="liveHead" aria-label="Headphone mode"></button>
+    <button id="liveMin" aria-label="Minimize"></button>
+    <button id="liveEnd" class="end" aria-label="End"></button>
+  </div>
+</section>
+
+<div id="bubble" hidden title="ট্যাপ করুন ফিরতে, টেনে সরান"><i class="dot"></i><em>📷</em><button class="bx" aria-label="End live">✕</button></div>
+<div id="toast" role="status" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
